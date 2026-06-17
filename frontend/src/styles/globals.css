@@ -1,0 +1,91 @@
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a42; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+
+/* ── Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0a0a12;
+  color: #e8e8f5;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Glass Panel ──────────────────────────────────── */
+.glass {
+  background: rgba(17, 17, 30, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.glass-strong {
+  background: rgba(13, 13, 24, 0.95);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+/* ── Glow effects ─────────────────────────────────── */
+.glow-violet {
+  box-shadow: 0 0 20px rgba(124,58,237,0.25), 0 0 60px rgba(124,58,237,0.08);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6,182,212,0.25);
+}
+.text-glow-violet {
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+/* ── Stat badge ──────────────────────────────────── */
+.stat-good   { color: #34d399; }
+.stat-warn   { color: #fbbf24; }
+.stat-neutral{ color: #a78bfa; }
+.stat-info   { color: #22d3ee; }
+
+/* ── Mol* viewer overrides ───────────────────────── */
+.mol-wrapper canvas { border-radius: 0 !important; }
+.msp-plugin { background: transparent !important; }
+
+/* ── Shimmer loading ─────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #1e1e32 25%, #2a2a42 50%, #1e1e32 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ── Panel resize handle ─────────────────────────── */
+[data-panel-resize-handle-id] {
+  background: transparent;
+  transition: background 0.2s;
+}
+[data-panel-resize-handle-id]:hover,
+[data-panel-resize-handle-id][data-resize-handle-state="drag"] {
+  background: rgba(124, 58, 237, 0.4);
+}
+
+/* ── Selection highlight ─────────────────────────── */
+::selection {
+  background: rgba(124,58,237,0.35);
+  color: #e8e8f5;
+}
